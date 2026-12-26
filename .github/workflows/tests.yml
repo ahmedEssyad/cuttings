@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ['3.10', '3.11', '3.12', '3.13']
+        include:
+          - os: macos-latest      # where the hidden Google browser and the text reader run
+            python-version: '3.12'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e . pytest ruff build
+      - run: ruff check --select F --ignore F841 cuttings tests benchmarks
+      # test_live_image_search.py searches the live Google, which answers CI runners with a CAPTCHA
+      - run: pytest -q tests --ignore=tests/search/test_live_image_search.py
+      - run: python -m build

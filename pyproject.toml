@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cuttings"
+version = "0.1.0"
+description = "A research desk for Claude: a script or article in, sourced pictures, videos and reporting out."
+readme = "README.md"
+authors = [{name = "Ahmed Essyad"}]
+license = "MIT"
+license-files = ["Licence.txt"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+keywords = ["mcp", "claude", "research", "journalism", "sourcing", "fact-checking", "images", "video"]
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.3,<3",
+    "opencv-python-headless>=4.8",
+    "Pillow>=10",
+    "selenium>=4",
+    "trafilatura>=2",
+    "webdriver-manager>=3.8",
+    "yt-dlp",
+]
+
+[project.urls]
+Homepage = "https://github.com/ahmedEssyad/cuttings"
+Issues = "https://github.com/ahmedEssyad/cuttings/issues"
+
+[project.scripts]
+cuttings = "cuttings.mcp_server.main:main"
+cuttings-images = "cuttings.search.images.cli:main"
+cuttings-videos = "cuttings.search.videos.cli:main"
+cuttings-news = "cuttings.search.news.cli:main"
+cuttings-capture = "cuttings.capture.posts.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cuttings*"]
