@@ -49,7 +49,7 @@ class TestArticle(test_source_pack.PackTest):
                     raise found
                 return ['found\n' + '\n'.join('%s  10x10' % r['id'] for r in found)]
             return asked
-        source_pack('start', script=text)
+        source_pack('start', script=text, background=False)     # a job would still hold the pack below
         with mock.patch.object(search, 'search_images', side_effect=answer(google)) as web, \
                 mock.patch.object(commons, 'search_commons', side_effect=answer(free)) as wiki:
             said = source_pack('start', pictures=pictures, background=False)
