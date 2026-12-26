@@ -1,9 +1,7 @@
 name: Publish to PyPI
 
 on:
-  push:
-    tags:
-      - 'v*'
+  workflow_dispatch:     # by hand: Cuttings is not on PyPI; releases are on GitHub
 
 permissions:
   contents: read

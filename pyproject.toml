@@ -45,3 +45,8 @@ cuttings-capture = "cuttings.capture.posts.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["cuttings*"]
+
+[tool.uv]
+# the newest cryptography has no ready-made package for Intel Macs, and compiling it needs developer tools
+constraint-dependencies = ["cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'"]
+no-build-package = ["cryptography", "lxml", "numpy", "opencv-python-headless", "pillow", "pydantic-core"]

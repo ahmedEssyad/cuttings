@@ -1,0 +1,65 @@
+{
+  "manifest_version": "0.4",
+  "name": "cuttings-mcp",
+  "display_name": "Cuttings",
+  "version": "0.1.0",
+  "description": "A research desk for Claude: script or article in, sourced pictures out.",
+  "long_description": "Finds pictures, videos and reporting for a script, an article or a subject, checks what they show and where they come from, and leaves a folder with every source, figure and right written down. Runs on your computer and needs Google Chrome; ffmpeg is optional, for video clips. Finding a picture does not give you the right to publish it.",
+  "author": {
+    "name": "Ahmed Essyad",
+    "url": "https://github.com/ahmedEssyad"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ahmedEssyad/cuttings"
+  },
+  "homepage": "https://github.com/ahmedEssyad/cuttings",
+  "support": "https://github.com/ahmedEssyad/cuttings/issues",
+  "server": {
+    "type": "uv",
+    "entry_point": "cuttings/mcp_server/main.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--no-dev",
+        "--python",
+        "3.12",
+        "--directory",
+        "${__dirname}",
+        "cuttings"
+      ],
+      "env": {
+        "CUTTINGS_PROJECTS": "${user_config.projects}"
+      }
+    }
+  },
+  "user_config": {
+    "projects": {
+      "type": "directory",
+      "title": "Projects folder",
+      "description": "Where the pictures, sources and packs are saved",
+      "default": "${HOME}/cuttings",
+      "required": false
+    }
+  },
+  "tools_generated": true,
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "keywords": [
+    "research",
+    "journalism",
+    "sourcing",
+    "fact-checking",
+    "images",
+    "video"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ahmedEssyad/cuttings",
+  "title": "Cuttings",
+  "description": "A research desk for Claude: script or article in, sourced pictures, videos and reporting out.",
+  "repository": {
+    "url": "https://github.com/ahmedEssyad/cuttings",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/ahmedEssyad/cuttings",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/ahmedEssyad/cuttings/releases/download/v0.1.0/cuttings-mcp.mcpb",
+      "version": "0.1.0",
+      "fileSha256": "579779cb2377bc1b0ec244d8ad258484cbd11f2245bdae072fd66513cfafa317",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CUTTINGS_PROJECTS",
+          "description": "The folder where projects are saved",
+          "format": "filepath",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
