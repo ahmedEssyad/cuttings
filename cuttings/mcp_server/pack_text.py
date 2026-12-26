@@ -49,10 +49,12 @@ def _heading(paragraph):
 def _sections(paragraphs):
     """(title, [(heading or None, paragraphs)], what is neither)."""
     first = next((i for i, p in enumerate(paragraphs) if not _heading(p)), len(paragraphs))
-    front, left_out = [p.lstrip('# ') for p in paragraphs[:first]], []
+    front, heading = [p.lstrip('# ') for p in paragraphs[:first]], None
     title = next((p for p in front if _words(p) >= TITLE_WORDS), None)
-    left_out += [p for p in front if p != title]
-    sections, heading, body = [], None, []
+    if front and paragraphs[first - 1].startswith('#') and front[-1] != title:
+        heading = front.pop()               # marked as a heading right above the text: the first section's
+    left_out = [p for p in front if p != title]
+    sections, body = [], []
     for paragraph in paragraphs[first:]:
         if _heading(paragraph):
             if body:

@@ -9,7 +9,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from cuttings.mcp_server import (
     asset_checks, line_reports, pack_pictures, pack_store, pack_text, pacing, privacy, state)
 from cuttings.media import rights, shapes, timed_words
-from cuttings.research import asset_evidence, claim_checks, claim_numbers, claim_spans, line_evidence, story_angles
+from cuttings.research import asset_evidence, claim_checks, claim_numbers, claim_spans, line_evidence, story_angles, text_dates
 
 READY, LOOK, MISSING = 'ready', 'look', 'missing'
 LIMITED = re.compile(r'\b(?:by[- ])?(?:nc|nd)\b|non-?commercial|no[- ]?deriv', re.I)
@@ -102,6 +102,13 @@ def _shot(ref, line, entries, about_text, subjects, ctx, article):
     return dict(shot, problems=problems)
 
 
+def _dated(claim, written, text):
+    """The number is the year of a date claim, or the day when the text gives the claim's whole date."""
+    date = str(claim.get('value'))
+    return claim.get('unit') == 'date' and (date[:4] == written or (
+        date[8:10].lstrip('0') == written and any(d['date'] == date for d in text_dates.dates_in(text))))
+
+
 def _numbers(text, subjects, ctx, differing):
     """(problems, the claims behind the line's figures)."""
     used, problems = [], []
@@ -116,9 +123,9 @@ def _numbers(text, subjects, ctx, differing):
             text, [n for e in subjects for n in [e['name']] + list(e.get('aliases') or [])]):     # "in 1968", "15 titles"
         claim = next((c for c in ctx.known if claim_checks.is_about(c, [e['name'] for e in subjects]) and
                       (str(c.get('value')) in (written, written + '.0') or str(c.get('written') or '') == written or
-                       (c.get('unit') == 'date' and str(c.get('value'))[:4] == written))), None)
+                       _dated(c, written, text))), None)
         if claim is not None:
-            used.append(claim)
+            used += [claim] if all(claim is not other for other in used) else []      # a date's year and day: once
         elif not any(written in span for _, _, span in claim_spans.spans(text)):      # "since 1974" was checked above
             problems.append(_problem(LOOK, 'no source confirms the number %s' % written,
                                      'a date or a count: check it, then claims(action="add")'))

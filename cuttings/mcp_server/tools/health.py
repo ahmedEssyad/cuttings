@@ -92,7 +92,7 @@ def _health_checks():
             return 'degraded', 'ffmpeg missing: only single-file videos, no clips or frames'
         age = yt_dlp_age_days()
         if age is not None and age > 30:
-            return 'degraded', 'yt-dlp is %d days old (pip install -U yt-dlp): sites change often' % age
+            return 'degraded', 'yt-dlp is %d days old (run the Cuttings install command again to update it): sites change often' % age
         return 'ok', 'yt-dlp and ffmpeg present'
 
     def video_info():

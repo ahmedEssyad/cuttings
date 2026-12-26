@@ -141,7 +141,9 @@ def same_value(number, claim):
     """The line's number is the claim's value as written (rounded to the line's decimals)."""
     if number['unit'] and claim.get('unit') and number['unit'] != claim['unit']:
         return False
-    value = float(claim.get('value'))
+    value = claim.get('value')
+    if claim.get('unit') == 'date' or not isinstance(value, (int, float)):
+        return False                    # a date or words: no figure of the line can be it
     scale = number.get('scale') or 1
     shown = round(value / scale, number['decimals']) * scale
     if number['unit'] == '%':

@@ -13,7 +13,7 @@ from mcp.server.mcpserver.exceptions import ToolError  # noqa: E402
 
 from cuttings.mcp_server import asset_checks, candidates, pack_store, pack_work, result_store  # noqa: E402
 from cuttings.mcp_server.saving import batch  # noqa: E402
-from cuttings.mcp_server.tools import search  # noqa: E402
+from cuttings.mcp_server.tools import claims, search  # noqa: E402
 from cuttings.mcp_server.tools.source_pack import source_pack  # noqa: E402
 from tests.support import png_file, SessionTest  # noqa: E402
 
@@ -160,6 +160,19 @@ class TestLinesThatAreNotReady(PackTest):
         self.start('Real Madrid closed at $64.67.')
         line = self.built()['lines'][0]
         self.assertEqual((line['status'], line['claims'][0]['source']), ('ready', 'Exchange'))
+
+    def test_a_sourced_date_confirms_its_year_and_day(self):
+        """Live: a claim with unit="date" ended the pack with "could not convert string to float"."""
+        self.start('Real Madrid was founded on 6 March 1902 with 11 players and a budget of $5 million.')
+        self.assertIn('the number 1902', source_pack('show', open=False))
+        claims.claims('add', entity='Real Madrid', metric='foundation', definition='event_date', value='1902-03-06', unit='date',
+                      as_of='1902-03-06', source='Real Madrid')
+        said = source_pack('show', open=False)
+        for number, confirmed in (('1902', True), ('6', True), ('11', False)):
+            self.assertEqual('the number %s ' % number not in said, confirmed, number)
+        self.assertIn('no source for $5 million', said)
+        with open(os.path.join(self.session.project_dir(), 'source_pack.html'), encoding='utf-8') as page:
+            self.assertEqual(page.read().count('<strong>1902-03-06</strong>'), 1)
 
     def test_rights_unknown(self):
         self.licence = 'unknown'

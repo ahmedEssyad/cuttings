@@ -29,6 +29,13 @@ class TestText:
             (None, 1, 2), ('Who paid for it?', 2, 4), ('What comes next', 1, 1)]
         assert read.left_out == ['News - sport', 'An empty heading', '#sport #news']
 
+    def test_the_first_section_keeps_its_heading_below_a_byline(self):
+        """Live: "# title / By ... / ## heading / text" lost the first heading, left out with the byline."""
+        read = pack_text.read('\n\n'.join(['# The stadium that took ten years', 'By the desk', '## Opening day', LONG,
+                                           '## What comes next', LONG]), 'article')
+        assert (read.title, [i['title'] for i in read.items], read.left_out) == (
+            'The stadium that took ten years', ['Opening day', 'What comes next'], ['By the desk'])
+
     def test_a_script_stays_line_by_line(self):
         read = pack_text.read('Madrid won.\nNobody expected it, not even the coach who had already left.\n#football')
         assert (read.kind, [i['text'][:6] for i in read.items], read.left_out) == ('script', ['Madrid', 'Nobody'], ['#football'])

@@ -30,3 +30,12 @@ jobs:
       # test_live_image_search.py searches the live Google, which answers CI runners with a CAPTCHA
       - run: pytest -q tests --ignore=tests/search/test_live_image_search.py
       - run: python -m build
+
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck install.sh
+      - run: CUTTINGS_SOURCE="file://$PWD" sh install.sh
+      - run: ~/.cuttings/venv/bin/cuttings-images --help > /dev/null
+      - run: CUTTINGS_SOURCE="file://$PWD" sh install.sh      # again: an update

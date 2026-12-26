@@ -81,6 +81,14 @@ class TestNewsAndArticles(support.SessionTest):
             self.read('text', blocked='the page was not found (HTTP 404)')
         self.assertIn('HTTP 404', str(raised.exception))
 
+    def test_a_page_a_picture_search_listed_is_read_not_its_picture(self):
+        page = 'https://museum.example/ship'
+        self.session.results['img-1'] = {'id': 'img-1', 'type': 'image', 'url': 'https://museum.example/ship.jpg', 'page': page}
+        with mock.patch.object(browsing, 'open_page', side_effect=ToolError('stop here')) as opened:
+            with self.assertRaises(ToolError):
+                pages.read_article('img-1')
+        self.assertEqual(opened.call_args_list[0].args[0], page)
+
     def test_unknown_id(self):
         with self.assertRaises(ToolError):
             pages.read_article('news-99')

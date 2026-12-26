@@ -12,6 +12,6 @@ pages often: when a search that worked stops finding anything, please
 [open an issue](https://github.com/ahmedEssyad/cuttings/issues) with the command and its output.
 
 **A video site refuses the download.** Update yt-dlp first, since sites change often:
-`~/.cuttings/venv/bin/pip install -U yt-dlp`.
+run the [install command](installation.md) again.
 
 **SSL: CERTIFICATE_VERIFY_FAILED on a Mac.** Run `Install Certificates.command` in `/Applications/Python 3.x/`.

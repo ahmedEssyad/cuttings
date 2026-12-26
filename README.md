@@ -24,27 +24,26 @@ A line is only called *ready* when its pictures were checked and its figures hav
 
 ## Install
 
-You need a Mac or Linux computer with Python 3.10 or newer, [Google Chrome](https://www.google.com/chrome/) and
+You need a Mac or Linux computer, [Google Chrome](https://www.google.com/chrome/) and
 [Claude Code](https://claude.com/claude-code).
 
 ```bash
-git clone https://github.com/ahmedEssyad/cuttings.git
-python3 -m venv ~/.cuttings/venv
-~/.cuttings/venv/bin/pip install ./cuttings
-claude mcp add cuttings --scope user -e CUTTINGS_PROJECTS=$HOME/cuttings -- ~/.cuttings/venv/bin/cuttings
+curl -LsSf https://raw.githubusercontent.com/ahmedEssyad/cuttings/main/install.sh | sh
 ```
+
+It installs into `~/.cuttings`, with its own Python, and connects Cuttings to Claude Code. Run it again to update.
 
 Start a new Claude Code session and ask it to run `health_check`: it says what works on your computer.
 
 Optional, for video clips and transcripts (macOS): `brew install ffmpeg whisper-cpp`, and a model as described in
-[docs/mcp.md](docs/mcp.md).
+[docs/mcp.md](https://github.com/ahmedEssyad/cuttings/blob/main/docs/mcp.md).
 
 Cuttings is made for macOS and Claude Code. On Linux, Google runs without the shared hidden browser, and the text in
 pictures is not read. Windows is not tested.
 
 ## What it can do
 
-57 tools, all described in [docs/mcp.md](docs/mcp.md):
+57 tools, all described in [docs/mcp.md](https://github.com/ahmedEssyad/cuttings/blob/main/docs/mcp.md):
 
 - **Find:** Google Images, Videos and News, Wikimedia Commons, official sites and channels, posts on X, TikTok and
   Facebook
@@ -73,8 +72,8 @@ Four commands also work without Claude: `cuttings-images`, `cuttings-videos`, `c
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](https://github.com/ahmedEssyad/cuttings/blob/main/CONTRIBUTING.md). Report security problems as described in [SECURITY.md](https://github.com/ahmedEssyad/cuttings/blob/main/SECURITY.md).
 
 ## Licence
 
-[MIT](Licence.txt). Part of the code comes from [google-images-download](https://github.com/hardikvasa/google-images-download) by Hardik Vasa and its contributors (MIT).
+[MIT](https://github.com/ahmedEssyad/cuttings/blob/main/Licence.txt). Part of the code comes from [google-images-download](https://github.com/hardikvasa/google-images-download) by Hardik Vasa and its contributors (MIT).

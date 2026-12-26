@@ -29,7 +29,7 @@ def yt_dlp_age_days():
 def yt_dlp_update_hint():
     age = yt_dlp_age_days()
     if age is not None and age > 30:
-        return (' (yt-dlp is %d days old; sites change often, so update it: pip install -U yt-dlp)' % age)
+        return (' (yt-dlp is %d days old; sites change often, so update it: run the Cuttings install command again)' % age)
     return ''
 
 

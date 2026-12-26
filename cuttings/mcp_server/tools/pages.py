@@ -67,7 +67,7 @@ def _read(article, part, cookies, fresh):
         raise ToolError("cookies must be 'reject', 'accept' or 'ignore'")
     record = state.session.result(article)
     # a news result has its 'link'; any other result (a post, a video, a picture) its page's address
-    url = (record.get('link') or record.get('url') or record.get('page')) if record else article
+    url = (record.get('link') or record.get('type') == 'image' and record.get('page') or record.get('url')) if record else article
     kept = None if fresh or url in state.session.articles else article_store.load(url)
     if kept and 'date_note' not in (kept[2] or {}):
         kept = None     # kept before dates were checked (a cache stamp was taken for the date): read again

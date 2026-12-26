@@ -1,12 +1,24 @@
 # Installation
 
-You need a Mac or Linux computer with Python 3.10 or newer, [Google Chrome](https://www.google.com/chrome/) and
+You need a Mac or Linux computer, [Google Chrome](https://www.google.com/chrome/) and
 [Claude Code](https://claude.com/claude-code).
 
 ```bash
-git clone https://github.com/ahmedEssyad/cuttings.git
+curl -LsSf https://raw.githubusercontent.com/ahmedEssyad/cuttings/main/install.sh | sh
+```
+
+It installs into `~/.cuttings`, with its own Python, and connects Cuttings to Claude Code. Run it again to update.
+
+Your projects go into `~/cuttings`; for another folder, put `CUTTINGS_PROJECTS=/your/folder` before `sh` the first time.
+To read the script before running it: [install.sh](https://github.com/ahmedEssyad/cuttings/blob/main/install.sh).
+
+To remove Cuttings: `claude mcp remove cuttings --scope user`, then delete `~/.cuttings`. Your projects stay.
+
+With your own Python (3.10 or newer) instead, from a copy of the repository:
+
+```bash
 python3 -m venv ~/.cuttings/venv
-~/.cuttings/venv/bin/pip install ./cuttings
+~/.cuttings/venv/bin/pip install .
 claude mcp add cuttings --scope user -e CUTTINGS_PROJECTS=$HOME/cuttings -- ~/.cuttings/venv/bin/cuttings
 ```
 
