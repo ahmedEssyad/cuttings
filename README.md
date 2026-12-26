@@ -1,15 +1,63 @@
 # Cuttings
 
-**Script or article in, sourced pictures out.**
+**Ask Claude for anything you need from the web. Get the files, and where they came from.**
 
-Cuttings is a research desk for [Claude](https://claude.com/claude-code). Give it a script, an article or a subject. It
-finds pictures, videos and reporting, checks what they show and where they come from, and leaves you a folder with
-every source, figure and right written down.
+Cuttings gives [Claude](https://claude.com/claude-code) a research desk: 57 tools to find, watch, read, check, download
+and organise pictures, videos, news and posts. You ask in your own words, and Claude picks the tools.
+
+## Things you can ask
+
+**Keep up with what is new**
+
+> What are the biggest product launch videos this week? Download the best five.
+
+> What is happening in AI today? Group it by story and tell me which outlet had it first.
+
+> Show me NASA's latest posts on X, and save the pictures.
+
+**Make a video**
+
+> Here is my script. Get me footage, pictures and headlines for every line.
+
+> Find the moment in this two-hour talk where he mentions the price, and cut it as a vertical clip.
+
+> How did other creators tell this story? Show me how their videos open.
+
+**Write an article**
 
 > Here is my article. Find pictures to publish with it.
 
-Claude reads it section by section, names what a photo could show, searches, and opens a page where you choose. Then
-it builds the pack:
+> Highlight this sentence on the page and give me the shot.
+
+**Understand a story**
+
+> How did this story develop since 2019? Who said what, and who changed their mind?
+
+> Put everything we found on one page I can open.
+
+**Check before you publish**
+
+> Where does this photo come from? Is there a larger copy?
+
+> Three outlets give three different figures. Who says what?
+
+**Collect material**
+
+> Get this company's logo, its colours and its official photos.
+
+> Save every picture, video or PDF on this page.
+
+> Chart Nvidia's share price for the last year.
+
+These are examples, not modes. Mix them, or ask for something else: any subject, in many languages.
+
+## Everything keeps its source
+
+Whatever you ask for lands in a project folder on your computer, and each file is recorded with the page it came from,
+its author and date when they are known, and what is known about its rights. The credits are ready to paste.
+
+For a script or an article, Claude can go all the way to a **source pack**: it searches line by line, opens a page where
+you choose, and builds a folder you can hand to a client or an editor.
 
 ```
 source-pack/
@@ -41,9 +89,9 @@ Optional, for video clips and transcripts (macOS): `brew install ffmpeg whisper-
 Cuttings is made for macOS and Claude Code. On Linux, Google runs without the shared hidden browser, and the text in
 pictures is not read. Windows is not tested.
 
-## What it can do
+## The tools
 
-57 tools, all described in [docs/mcp.md](https://github.com/ahmedEssyad/cuttings/blob/main/docs/mcp.md):
+All 57 are described in [docs/mcp.md](https://github.com/ahmedEssyad/cuttings/blob/main/docs/mcp.md):
 
 - **Find:** Google Images, Videos and News, Wikimedia Commons, official sites and channels, posts on X, TikTok and
   Facebook

@@ -1,7 +1,8 @@
 # Cuttings
 
-**Script or article in, sourced pictures out.** A research desk for Claude: it finds pictures, videos and reporting,
-checks them, and keeps every source, figure and right written down.
+**Ask Claude for anything you need from the web. Get the files, and where they came from.** A research desk for Claude:
+it finds, reads, checks, downloads and organises pictures, videos, news and posts, for a video, an article, a story you
+follow or a question you have.
 
 - [Installation](installation.md)
 - [The tools (MCP server)](mcp.md) and [how they work inside](mcp-internals.md)
